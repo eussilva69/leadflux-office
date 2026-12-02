@@ -84,19 +84,19 @@ function render(ag) {
   const evs = (ag.eventos || []).map(e => {
     const ini = quando(e.data, e.inicio);
     const fim = e.fim ? quando(e.data, e.fim) : new Date(ini.getTime() + 3600e3);
-    return { ...e, ini, fim };
-  }).filter(e => e.fim > agora).sort((a, b) => a.ini - b.ini);
+    return { ...e, ini, fimD: fim };
+  }).filter(e => e.fimD > agora).sort((a, b) => a.ini - b.ini);
   if (!evs.length) { el.innerHTML = '<div class="empty">Nenhum evento marcado por enquanto. Fique de olho!</div>'; return; }
   let html = '', ultimoDia = '';
   for (const e of evs) {
     if (e.data !== ultimoDia) { html += '<div class="day">' + esc(diaLabel(e.data)) + '</div>'; ultimoDia = e.data; }
-    const live = e.ini <= agora && agora < e.fim;
+    const live = e.ini <= agora && agora < e.fimD;
     const badge = live ? '<span class="badge b-live">● Ao vivo agora</span>'
       : e.data === hojeStr ? '<span class="badge b-today">Hoje</span>'
       : '<span class="badge b-soon">Em breve</span>';
     const link = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + '&text=' + encodeURIComponent(e.titulo)
-      + '&dates=' + gcal(e.ini) + '/' + gcal(e.fim)
+      + '&dates=' + gcal(e.ini) + '/' + gcal(e.fimD)
       + '&details=' + encodeURIComponent((e.descricao || '') + '\n\nLead Flux Office · https://play.workadventu.re/@/leads-flux/leads-flux/lead-flux-office')
       + '&location=' + encodeURIComponent('Lead Flux Office · ' + (e.local || 'Auditório'));
     html += '<div class="ev' + (live ? ' live' : '') + '">'
