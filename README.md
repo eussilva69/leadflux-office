@@ -22,7 +22,7 @@ https://cdn.jsdelivr.net/gh/eussilva69/leadflux-office@<commit>/map.tmj
 | 4 | Estúdio de Sites | 9 estações com código + mesa compartilhada |
 | 5 | Salas de reunião (3) | 1:1, grupo e sala grande, com zona de vídeo privada |
 | 6 | Auditório Lead Flux | Palco, púlpito, telão com a logo, 24 lugares |
-| 7 | Networking & Oportunidades | Sofás, murais de oportunidades/projetos, mesas de negociação |
+| 7 | Sala de Aula | Cards das aulas da Lead Flux Academy (ESPAÇO abre o vídeo do YouTube), cadeiras e telão |
 | 8 | Cafeteria | Café, geladeiras, mesas, sofá e 2 arcades |
 | 9 | Central de Suporte | Balcão, estações e área de espera |
 
@@ -32,6 +32,7 @@ Na entrada tem um jardim pequeno com fonte e bancos.
 
 - `meet-*`: salas de reunião com Jitsi (entrada com ESPAÇO)
 - `palco-auditorio` e `plateia-auditorio`: áreas do auditório (configurar Podium/Audience no editor do WorkAdventure)
+- `aula-card*`: na frente de cada card, ESPAÇO abre a aula do YouTube
 - `start`: ponto de chegada na recepção
 
 ## Créditos
