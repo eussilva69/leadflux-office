@@ -20,3 +20,6 @@ Licenças completas:
 - CC-BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
 - GPL 3.0: https://www.gnu.org/licenses/gpl-3.0.html
 - Licença de recursos do WorkAdventure: https://github.com/workadventure/map-starter-kit/blob/master/LICENSE.assets
+
+## Áudio
+`audio/cafe-lofi.mp3`: trilha lo-fi original sintetizada para este mapa (CC-BY-SA 3.0).
