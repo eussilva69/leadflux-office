@@ -1,0 +1,41 @@
+{
+  "titulo": "Agenda do Auditório",
+  "eventos": [
+    {
+      "data": "2026-12-03",
+      "inicio": "20:00",
+      "fim": "21:00",
+      "titulo": "Live: Captura de Leads na prática",
+      "quem": "Silva",
+      "local": "Palco do Auditório",
+      "descricao": "Passo a passo ao vivo de como montar sua captura de leads, com perguntas no final."
+    },
+    {
+      "data": "2026-12-08",
+      "inicio": "20:00",
+      "fim": "21:00",
+      "titulo": "Aula ao vivo: Editando seu site com IA",
+      "quem": "Silva",
+      "local": "Palco do Auditório",
+      "descricao": "Edição do site em tempo real. Traga o seu site para revisar."
+    },
+    {
+      "data": "2026-12-10",
+      "inicio": "19:30",
+      "fim": "20:30",
+      "titulo": "Plantão de dúvidas",
+      "quem": "Equipe Lead Flux",
+      "local": "Palco do Auditório",
+      "descricao": "Levante a mão e tire suas dúvidas com a equipe."
+    },
+    {
+      "data": "2026-12-15",
+      "inicio": "20:00",
+      "fim": "21:00",
+      "titulo": "Aula ao vivo: Hospedando seu site",
+      "quem": "Silva",
+      "local": "Palco do Auditório",
+      "descricao": "Como colocar seu site no ar com domínio próprio."
+    }
+  ]
+}
