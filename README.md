@@ -20,7 +20,9 @@ https://cdn.jsdelivr.net/gh/eussilva69/leadflux-office@<commit>/map.tmj
 | 2 | Coworking | 28 mesas pessoais; Times Comercial, Marketing, Sites e Produto + Espaço Foco (silencioso) |
 | 3 | Central de Prospecção | 12 estações com 2 monitores, telões com mapas e dashboards |
 | 4 | Estúdio de Sites | 9 estações com código + mesa compartilhada |
-| 5 | Salas de reunião (3) | 1:1, grupo e sala grande, com zona de vídeo privada |
+| 5 | Salas de reunião (2) | Grupo e sala grande, com zona de vídeo privada |
+| 5b | Meu Painel | Painel pessoal de vendas (`painel.html`): cada pessoa registra vendas, metas e anotações, salvas na própria conta do WorkAdventure |
+| — | Mural de agenda (auditório) | `agenda.html` lê os eventos de `agenda.json` |
 | 6 | Auditório Lead Flux | Palco, púlpito, telão com a logo, 24 lugares |
 | 7 | Sala de Aula | Cards das aulas da Lead Flux Academy (ESPAÇO abre o vídeo do YouTube), cadeiras e telão |
 | 8 | Cafeteria | Café, geladeiras, mesas, sofá, 2 arcades e música lo-fi ambiente |

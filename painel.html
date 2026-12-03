@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Painel · Lead Flux Office</title>
+<script src="https://play.workadventu.re/iframe_api.js"></script>
+<style>
+  :root { --navy:#0d1b4f; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); --blue:#1f6bf0; --cyan:#22d3ee; --purple:#7c3aed; --green:#34d399; --amber:#fbbf24; --red:#f87171; --text:#eef3ff; --muted:#a9b8e6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at 15% 0%, #1b2f86 0%, var(--navy) 55%) fixed; color: var(--text); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 22px 18px 40px; }
+  header { display:flex; align-items:center; gap:12px; flex-wrap: wrap; }
+  header img { height: 34px; }
+  .brand { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+  h1 { margin: 0; font-size: 24px; }
+  .save { margin-left: auto; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); padding: 6px 10px; border-radius: 99px; }
+  .save b { color: var(--green); }
+  .month { display:flex; align-items:center; gap:10px; margin: 18px 0 14px; }
+  .month h2 { margin: 0; font-size: 18px; min-width: 190px; text-align: center; text-transform: capitalize; }
+  button, .btn { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+  button:hover { border-color: var(--cyan); }
+  .primary { background: var(--blue); border-color: var(--blue); font-weight: 700; }
+  .kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .kpi .lab { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .bar { height: 7px; background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar i { display:block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 99px; }
+  .grid2 { display:grid; grid-template-columns: 1.15fr .85fr; gap: 12px; margin-top: 12px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .box h3 { margin: 0 0 12px; font-size: 15px; }
+  form.add { display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+  label.f { display:flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  input, select, textarea { font: inherit; font-size: 14px; color: var(--text); background: rgba(5,12,40,.55); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; width: 100%; }
+  select option { background: #0d1b4f; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+  .add .full { grid-column: 1 / -1; display:flex; justify-content: flex-end; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 6px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: middle; }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td select { padding: 4px 6px; font-size: 13px; width: auto; }
+  .del { background: none; border: none; color: var(--muted); padding: 4px 6px; font-size: 16px; }
+  .del:hover { color: var(--red); }
+  .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 18px 8px; }
+  .chart { display:flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 10px; }
+  .col { flex: 1; display:flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .col .b { width: 100%; max-width: 42px; background: linear-gradient(180deg, var(--cyan), var(--blue)); border-radius: 7px 7px 3px 3px; min-height: 3px; }
+  .col.cur .b { background: linear-gradient(180deg, #a78bfa, var(--purple)); }
+  .col .n { font-size: 11px; color: var(--text); font-weight: 700; }
+  .col .m { font-size: 11px; color: var(--muted); text-transform: capitalize; }
+  .metas { display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+  .row { display:flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 760px) { .kpis { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } form.add { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/icone-leadflux.png" alt="" onerror="this.remove()">
+    <div>
+      <div class="brand">Lead Flux Office</div>
+      <h1 id="ola">Meu Painel</h1>
+    </div>
+    <div class="save" id="save">Carregando…</div>
+  </header>
+
+  <div class="month">
+    <button id="prev" aria-label="Mês anterior">‹</button>
+    <h2 id="mes"></h2>
+    <button id="next" aria-label="Próximo mês">›</button>
+    <button id="hoje">Mês atual</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">Vendas fechadas</div><div class="val" id="k-vendas">0</div><div class="sub" id="k-vendas-sub"></div><div class="bar"><i id="k-vendas-bar"></i></div></div>
+    <div class="kpi"><div class="lab">Faturamento</div><div class="val" id="k-fat">R$ 0</div><div class="sub" id="k-fat-sub"></div><div class="bar"><i id="k-fat-bar"></i></div></div>
+    <div class="kpi"><div class="lab">Ticket médio</div><div class="val" id="k-ticket">R$ 0</div><div class="sub" id="k-ticket-sub"></div></div>
+    <div class="kpi"><div class="lab">A receber</div><div class="val" id="k-rec">R$ 0</div><div class="sub" id="k-rec-sub"></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>Registrar venda ou proposta</h3>
+      <form class="add" id="form">
+        <label class="f">Cliente<input id="f-cliente" required placeholder="Ex.: Pizzaria do João"></label>
+        <label class="f">Serviço
+          <select id="f-tipo">
+            <option>Site</option><option>Landing page</option><option>Loja virtual</option><option>Manutenção</option><option>Tráfego / Anúncios</option><option>Outro</option>
+          </select>
+        </label>
+        <label class="f">Valor (R$)<input id="f-valor" inputmode="decimal" placeholder="Ex.: 1.500,00"></label>
+        <label class="f">Data<input id="f-data" type="date" required></label>
+        <label class="f">Situação
+          <select id="f-status">
+            <option value="proposta">Proposta enviada</option><option value="fechado" selected>Fechado (falta receber)</option><option value="pago">Pago</option><option value="perdido">Perdido</option>
+          </select>
+        </label>
+        <label class="f">Observação<input id="f-obs" placeholder="Opcional"></label>
+        <div class="full"><button class="primary" type="submit">+ Adicionar</button></div>
+      </form>
+    </div>
+    <div class="box">
+      <h3>Últimos 6 meses · faturamento</h3>
+      <div class="chart" id="chart"></div>
+      <p class="hint">Conta só o que está como Fechado ou Pago.</p>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:12px">
+    <div class="row"><h3 style="margin:0">Negócios do mês</h3><button id="csv">Baixar planilha (CSV)</button></div>
+    <div id="tabela"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>Minhas anotações</h3>
+      <textarea id="notas" placeholder="Ideias, clientes para retornar, tarefas da semana…"></textarea>
+      <p class="hint">Salva sozinho enquanto você digita.</p>
+    </div>
+    <div class="box">
+      <h3>Metas do mês</h3>
+      <div class="metas">
+        <label class="f">Vendas por mês<input id="m-vendas" type="number" min="0" step="1" placeholder="Ex.: 5"></label>
+        <label class="f">Faturamento por mês (R$)<input id="m-fat" inputmode="decimal" placeholder="Ex.: 5.000"></label>
+      </div>
+      <p class="hint">As metas valem para todos os meses. Só você vê este painel.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'lfPainel';
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ST = { proposta: ['Proposta enviada', '#a78bfa'], fechado: ['Fechado', '#fbbf24'], pago: ['Pago', '#34d399'], perdido: ['Perdido', '#f87171'] };
+const brl = v => (v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: v % 1 ? 2 : 0 });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function num(s) { s = String(s || '').replace(/[^\d,.-]/g, ''); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); return parseFloat(s) || 0; }
+function hojeISO() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+
+let D = { v: 1, vendas: [], notas: '', metas: { vendas: 0, fat: 0 }, atualizado: 0 };
+let emWA = false;
+let LKEY = KEY;
+let cur = hojeISO().slice(0, 7);
+
+function lerLocal() { try { return JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch (e) { return null; } }
+function normal(x) { return x && typeof x === 'object' ? { ...D, ...x, metas: { ...D.metas, ...(x.metas || {}) }, vendas: Array.isArray(x.vendas) ? x.vendas : [] } : null; }
+
+let timer = null;
+function salvar() {
+  D.atualizado = Date.now();
+  try { localStorage.setItem(LKEY, JSON.stringify(D)); } catch (e) {}
+  clearTimeout(timer);
+  setSave('Salvando…');
+  timer = setTimeout(async () => {
+    if (emWA) {
+      try { await WA.player.state.saveVariable(KEY, JSON.parse(JSON.stringify(D)), { public: false, persist: true, scope: 'world' }); setSave('<b>✓</b> Salvo na sua conta'); }
+      catch (e) { setSave('Salvo neste navegador'); }
+    } else setSave('Salvo neste navegador');
+  }, 600);
+}
+function setSave(h) { document.getElementById('save').innerHTML = h; }
+
+function doMes(ym) { return D.vendas.filter(v => (v.data || '').slice(0, 7) === ym); }
+function ganhos(list) { return list.filter(v => v.status === 'fechado' || v.status === 'pago'); }
+function addMes(ym, n) { let [y, m] = ym.split('-').map(Number); m += n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + '-' + String(m).padStart(2, '0'); }
+
+function render() {
+  const [y, m] = cur.split('-').map(Number);
+  document.getElementById('mes').textContent = MESES[m - 1] + ' de ' + y;
+  const lista = doMes(cur).sort((a, b) => (b.data || '').localeCompare(a.data || '') || b.id - a.id);
+  const g = ganhos(lista);
+  const fat = g.reduce((s, v) => s + (v.valor || 0), 0);
+  const sites = g.filter(v => ['Site', 'Landing page', 'Loja virtual'].includes(v.tipo)).length;
+  const abertas = lista.filter(v => v.status === 'proposta');
+  const perdidas = lista.filter(v => v.status === 'perdido').length;
+  const receber = lista.filter(v => v.status === 'fechado');
+  const mv = +D.metas.vendas || 0, mf = +D.metas.fat || 0;
+
+  document.getElementById('k-vendas').textContent = g.length;
+  document.getElementById('k-vendas-sub').textContent = (mv ? 'Meta: ' + mv + ' · ' : '') + sites + (sites === 1 ? ' site' : ' sites');
+  document.getElementById('k-vendas-bar').style.width = (mv ? Math.min(100, g.length / mv * 100) : 0) + '%';
+  document.getElementById('k-fat').textContent = brl(fat);
+  document.getElementById('k-fat-sub').textContent = mf ? 'Meta: ' + brl(mf) + ' · ' + Math.round(fat / mf * 100) + '%' : 'Defina uma meta abaixo';
+  document.getElementById('k-fat-bar').style.width = (mf ? Math.min(100, fat / mf * 100) : 0) + '%';
+  document.getElementById('k-ticket').textContent = brl(g.length ? fat / g.length : 0);
+  const decididas = g.length + perdidas;
+  document.getElementById('k-ticket-sub').textContent = abertas.length + (abertas.length === 1 ? ' proposta aberta' : ' propostas abertas') + (decididas ? ' · conversão ' + Math.round(g.length / decididas * 100) + '%' : '');
+  document.getElementById('k-rec').textContent = brl(receber.reduce((s, v) => s + (v.valor || 0), 0));
+  document.getElementById('k-rec-sub').textContent = receber.length ? receber.length + (receber.length === 1 ? ' venda falta receber' : ' vendas faltam receber') : 'Tudo recebido';
+
+  const t = document.getElementById('tabela');
+  if (!lista.length) t.innerHTML = '<div class="empty">Nada registrado neste mês ainda. Use “Registrar venda ou proposta”.</div>';
+  else t.innerHTML = '<table><thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th style="text-align:right">Valor</th><th>Situação</th><th></th></tr></thead><tbody>'
+    + lista.map(v => '<tr><td>' + esc((v.data || '').split('-').reverse().slice(0, 2).join('/')) + '</td>'
+      + '<td>' + esc(v.cliente) + (v.obs ? '<div style="font-size:12px;color:var(--muted)">' + esc(v.obs) + '</div>' : '') + '</td>'
+      + '<td>' + esc(v.tipo) + '</td><td class="num">' + brl(v.valor) + '</td>'
+      + '<td><select data-id="' + v.id + '" class="st" style="color:' + ST[v.status][1] + '">'
+      + Object.entries(ST).map(([k, [n]]) => '<option value="' + k + '"' + (k === v.status ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></td>'
+      + '<td><button class="del" data-id="' + v.id + '" title="Apagar">✕</button></td></tr>').join('') + '</tbody></table>';
+
+  const meses = [5, 4, 3, 2, 1, 0].map(i => addMes(cur, -i));
+  const vals = meses.map(ym => ganhos(doMes(ym)).reduce((s, v) => s + (v.valor || 0), 0));
+  const max = Math.max(1, ...vals);
+  document.getElementById('chart').innerHTML = meses.map((ym, i) => '<div class="col' + (ym === cur ? ' cur' : '') + '"><div class="n">' + (vals[i] ? brl(vals[i]).replace('R$', '').trim() : '') + '</div><div class="b" style="height:' + (vals[i] / max * 100) + '%"></div><div class="m">' + MESES[+ym.slice(5) - 1].slice(0, 3) + '</div></div>').join('');
+}
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = { id: Date.now(), cliente: document.getElementById('f-cliente').value.trim(), tipo: document.getElementById('f-tipo').value,
+    valor: num(document.getElementById('f-valor').value), data: document.getElementById('f-data').value || hojeISO(),
+    status: document.getElementById('f-status').value, obs: document.getElementById('f-obs').value.trim() };
+  if (!v.cliente) return;
+  D.vendas.push(v); cur = v.data.slice(0, 7);
+  ['f-cliente', 'f-valor', 'f-obs'].forEach(id => document.getElementById(id).value = '');
+  salvar(); render();
+});
+document.getElementById('tabela').addEventListener('change', e => {
+  if (!e.target.classList.contains('st')) return;
+  const v = D.vendas.find(x => x.id == e.target.dataset.id); if (v) { v.status = e.target.value; salvar(); render(); }
+});
+document.getElementById('tabela').addEventListener('click', e => {
+  const b = e.target.closest('.del'); if (!b) return;
+  const v = D.vendas.find(x => x.id == b.dataset.id);
+  if (v && b.dataset.ok) { D.vendas = D.vendas.filter(x => x !== v); salvar(); render(); }
+  else if (v) { b.dataset.ok = 1; b.textContent = 'Apagar?'; b.style.color = 'var(--red)'; setTimeout(() => { if (b.isConnected) { delete b.dataset.ok; b.textContent = '✕'; b.style.color = ''; } }, 3000); }
+});
+document.getElementById('prev').onclick = () => { cur = addMes(cur, -1); render(); };
+document.getElementById('next').onclick = () => { cur = addMes(cur, 1); render(); };
+document.getElementById('hoje').onclick = () => { cur = hojeISO().slice(0, 7); render(); };
+document.getElementById('notas').addEventListener('input', e => { D.notas = e.target.value; salvar(); });
+document.getElementById('m-vendas').addEventListener('input', e => { D.metas.vendas = parseInt(e.target.value) || 0; salvar(); render(); });
+document.getElementById('m-fat').addEventListener('input', e => { D.metas.fat = num(e.target.value); salvar(); render(); });
+document.getElementById('csv').onclick = () => {
+  const linhas = [['Data', 'Cliente', 'Serviço', 'Valor', 'Situação', 'Observação']].concat(
+    [...D.vendas].sort((a, b) => (a.data || '').localeCompare(b.data || '')).map(v => [v.data, v.cliente, v.tipo, String(v.valor).replace('.', ','), ST[v.status][0], v.obs || '']));
+  const csv = '﻿' + linhas.map(l => l.map(c => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'meu-painel-leadflux.csv'; document.body.appendChild(a); a.click(); a.remove();
+};
+
+function preencher() {
+  document.getElementById('notas').value = D.notas || '';
+  document.getElementById('m-vendas').value = D.metas.vendas || '';
+  document.getElementById('m-fat').value = D.metas.fat ? String(D.metas.fat).replace('.', ',') : '';
+  render();
+}
+
+(async function iniciar() {
+  document.getElementById('f-data').value = hojeISO();
+  let remoto = null;
+  if (window.WA && window.parent !== window) {
+    try {
+      await Promise.race([WA.onInit(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 5000))]);
+      emWA = true;
+      if (WA.player.uuid) LKEY = KEY + ':' + WA.player.uuid;
+      remoto = normal(WA.player.state.loadVariable(KEY));
+      if (WA.player.name) document.getElementById('ola').textContent = 'Painel de ' + WA.player.name;
+    } catch (e) { emWA = false; }
+  }
+  const local = normal(lerLocal());
+  const melhor = [remoto, local].filter(Boolean).sort((a, b) => (b.atualizado || 0) - (a.atualizado || 0))[0];
+  if (melhor) D = melhor;
+  preencher();
+  setSave(emWA ? '<b>✓</b> Salvo na sua conta' : 'Salvo neste navegador');
+  if (emWA && local && (!remoto || (local.atualizado || 0) > (remoto.atualizado || 0))) salvar();
+})();
+</script>
+</body>
+</html>
